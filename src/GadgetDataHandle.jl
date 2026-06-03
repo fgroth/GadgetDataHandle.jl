@@ -9,8 +9,9 @@ export GadgetData, GadgetFilename,
 
 include("snap_reader.jl")
 export get_snap_data, get_snap_data!,
-    get_snap_data_in_box,get_snap_data_in_box!,
-    get_snap_header, get_snap_header!
+    get_snap_data_in_box,get_snap_data_in_box!
+include("snap_header_reader.jl")
+export get_snap_header, get_snap_header!
 include("sub_reader.jl")
 export choose_subfind_fieldname,
     get_sub_data, get_sub_data!
