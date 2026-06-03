@@ -15,6 +15,8 @@ export get_snap_header, get_snap_header!
 include("sub_reader.jl")
 export choose_subfind_fieldname,
     get_sub_data, get_sub_data!
+include("sub_header_reader.jl")
+export get_sub_header, get_sub_header!
 
 include("check_data.jl")
 export has_snap_block, has_sub_block,
