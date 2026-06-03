@@ -1,5 +1,3 @@
-using GadgetDataHandle
-
 """
     estimate_highres_pmgrid(data::GadgetData)
 
