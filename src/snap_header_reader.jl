@@ -4,7 +4,7 @@ using GadgetIO
 """
     get_snap_header(data::GadgetFilename)
 
-Read snapshot header from `data.snap` with `fieldname` and `parttype`.
+Read snapshot header from `data.snap`.
 """
 function get_snap_header(data::GadgetFilename)
     return read_header(data.snap)
