@@ -68,7 +68,6 @@ function read_block_with_corrections(data::GadgetData, fieldname::String; partty
                                      h::Union{Nothing,SnapshotHeader}=nothing)
     # decide which spatial component to use
     if (length(fieldname) >= 5) && (fieldname[end] == 'X' || fieldname[end] == 'Y' || fieldname[end] == 'Z')
-        println("component")
         if fieldname[end] == 'X'
             component = 1
         elseif fieldname[end] == 'Y'
