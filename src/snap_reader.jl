@@ -66,6 +66,21 @@ Also compare `read_block` from `GadgetIO`.
 """
 function read_block_with_corrections(data::GadgetData, fieldname::String; parttype::Int64,
                                      h::Union{Nothing,SnapshotHeader}=nothing)
+    # decide which spatial component to use
+    if (length(fieldname) >= 5) && (fieldname[end] == 'X' || fieldname[end] == 'Y' || fieldname[end] == 'Z')
+        println("component")
+        if fieldname[end] == 'X'
+            component = 1
+        elseif fieldname[end] == 'Y'
+            component = 2
+        else # fieldname[end] == 'Z'
+            component = 3
+        end
+        fieldname = String(rstrip(fieldname[1:end-1]))
+    else
+        component = 0
+    end
+    
     block_data = if (length(fieldname) > 3) && (fieldname[1:3] == "VEL" || fieldname[1:4] in ["VRMS","VBLK","VTAN","VRAD"]) && fieldname[end] == 'C'
         z = if typeof(h) == Nothing
             read_header(data.snap).z
@@ -77,6 +92,10 @@ function read_block_with_corrections(data::GadgetData, fieldname::String; partty
     else
         # default return option
         read_block(data.snap, fieldname, parttype=parttype, h=h)
+    end
+    # restrict to the spatial component
+    if component != 0
+        block_data = block_data[component,:]
     end
     # return only selected data
     selection = evaluate_selection_function_if_necessary(data, parttype=parttype, reading_function=read_block)
