@@ -27,7 +27,7 @@ function has_snap_block(data::GadgetData, fieldname::String;
         return true
     else
         snapshot_ending=snap_suffix(data)
-        return isfile(data.snap*snapshot_ending) & Bool(block_present(data.snap*snapshot_ending, fieldname) && GadgetIO.check_info(data.snap*snapshot_ending, fieldname).is_present[parttype+1])
+        return isfile(data.snap*snapshot_ending) && Bool(block_present(data.snap*snapshot_ending, fieldname) && GadgetIO.check_info(data.snap*snapshot_ending, fieldname).is_present[parttype+1])
     end
 end
 function has_snap_block(data::GadgetOnlyData, fieldname::String;
