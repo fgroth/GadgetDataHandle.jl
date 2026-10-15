@@ -9,7 +9,7 @@ function get_last_snapshot(simulation::GadgetSimulationDir; kwargs...)
     return get_last_snapshot(simulation.dir ; kwargs...)
 end
 function get_last_snapshot(simulation_dir::String="./"; include_directory::Bool=false)
-    last_snap = largest_snapnaum(simulation_dir, return_name=true)
+    last_snap = largest_snapnum(simulation_dir, return_name=true)
 
     dir = if include_directory
         simulation_dir
