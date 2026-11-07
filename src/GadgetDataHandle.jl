@@ -52,7 +52,7 @@ export read_blackholes_txt,
     read_bh_details
 
 
-include("simulation_data_structure.jl")
+include(joinpath("simulation","simulation_data_structure.jl"))
 export GadgetSimulation,
     GadgetSimulationDir,
     GadgetSimulationDirWithData
