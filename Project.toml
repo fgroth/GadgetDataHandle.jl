@@ -1,10 +1,10 @@
 name = "GadgetDataHandle"
 uuid = "0669c0a9-e839-4752-9cc8-3f8df3b08347"
-authors = ["Frederick Groth <fgroth@usm.lmu.de>"]
 version = "0.2.1"
+authors = ["Frederick Groth <fgroth@usm.lmu.de>"]
 
 [deps]
 DelimitedFiles = "8bb1440f-4735-579b-a4ab-409b98df4dab"
-Formatting = "59287772-0a20-5a39-b81b-1366585eb4c0"
 GadgetIO = "826b50da-1eb7-48f3-bd4b-d2350582c309"
 Parsers = "69de0a69-1ddd-5017-9359-2bf0b02dc9f0"
+Printf = "de0858da-6303-5e67-8744-51eddeeeb8d7"
