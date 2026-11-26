@@ -6,7 +6,7 @@ using Printf
 Return name of a snapshot.
 """
 function single_snapshot(snapnum::Int64)
-    return "snap_"*@printf("%03d", snapnum)
+    return "snap_"*@sprintf("%03d", snapnum)
 end
 
 """
@@ -15,7 +15,7 @@ end
 Return name of a snapdir.
 """
 function snapdir(snapnum::Int64)
-    return "snapdir_"*@printf("%03d", snapnum)
+    return "snapdir_"*@sprintf("%03d", snapnum)
 end
 
 """

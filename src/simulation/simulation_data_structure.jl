@@ -25,7 +25,7 @@ end
 Return the name of the snapshot in format dir/snapdir_<i_snap>/snap_<i_snap>.<i_subsnap>.
 """
 function snapshot_in_directory(dir::String, i_snap::Int64, i_subsnap::Int64)
-    return snapshot_in_directory(dir, i_snap)*"."*@printf("%d",i_subsnap)
+    return snapshot_in_directory(dir, i_snap)*"."*@sprintf("%d",i_subsnap)
 end
 """
     snapshot_in_directory(dir::String, i_snap::Int64)
@@ -33,7 +33,7 @@ end
 Return the name of the snapshot in format dir/snapdir_<i_snap>/snap_<i_snap>.
 """
 function snapshot_in_directory(dir::String, i_snap::Int64)
-    return joinpath(dir, "snapdir_"*@printf("%03d",i_snap), "snap_"*@printf("%03d",i_snap))
+    return joinpath(dir, "snapdir_"*@sprintf("%03d",i_snap), "snap_"*@sprintf("%03d",i_snap))
 end
 """
     snapshot_without_directory(dir::String, i_snap::Int64)
@@ -41,7 +41,7 @@ end
 Return the name of the snapshot in format dir/snap_<i_snap>
 """
 function snapshot_without_directory(dir::String, i_snap::Int64)
-    return joinpath(dir, "snap_"*@printf("%03d",i_snap))
+    return joinpath(dir, "snap_"*@sprintf("%03d",i_snap))
 end
 
 
