@@ -60,7 +60,8 @@ export GadgetSimulation,
 include("simulation.jl")
 export get_last_snapshot, get_last_snapnumber,
     largest_snapnum,
-    get_snapshot
+    get_snapshot,
+    get_all_snapshots
 
 
 end # module
